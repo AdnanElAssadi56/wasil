@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand Green (Uber-like) */
+  --color-amber-50: #ecfdf5;
+  --color-amber-100: #d1fae5;
+  --color-amber-200: #a7f3d0;
+  --color-amber-300: #6ee7b7;
+  --color-amber-400: #34d399;
+  --color-amber-500: #06C167;
+  /* Primary Brand Color */
+  --color-amber-600: #059669;
+  --color-amber-700: #047857;
+  --color-amber-800: #065f46;
+  --color-amber-900: #064e3b;
+
+  /* Neutral Grays (Light Mode Base) */
+  --color-sand-50: #111827;
+  /* Was Lightest Text -> Now Darkest Text (Black) */
+  --color-sand-100: #374151;
+  /* Was Light Text -> Now Dark Gray */
+  --color-sand-200: #6b7280;
+  /* Was Muted Text -> Now Medium Gray */
+  --color-sand-800: #e5e7eb;
+  /* Was Dark Card -> Now Light Border */
+  --color-sand-900: #f3f4f6;
+  /* Was Darker Card -> Now Light Gray BG */
+  --color-sand-950: #ffffff;
+  /* Was Darkest BG -> Now White */
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gradient-warm: linear-gradient(135deg, #06C167 0%, #059669 100%);
+  --gradient-dark: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+  --gradient-card: linear-gradient(135deg, rgba(6, 193, 103, 0.05) 0%, rgba(5, 150, 105, 0.02) 100%);
+  --shadow-warm: 0 4px 24px rgba(6, 193, 103, 0.15);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: #ffffff;
+  color: #111827;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 193, 103, 0.3);
+  /* Green thumb */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 193, 103, 0.5);
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet fix for Next.js */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 12px;
+  z-index: 1;
+}
+
+/* Custom markers */
+.custom-marker {
+  background: transparent;
+  border: none;
+}
+
+/* Glass Popup */
+.glass-popup .leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  /* White glass */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: #111827;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.glass-popup .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Animation utilities */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-pending {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  /* Amber is still okay for pending/warning */
+}
+
+.status-accepted {
+  background: rgba(6, 193, 103, 0.15);
+  /* Green */
+  color: #059669;
+}
+
+.status-preparing {
+  background: rgba(168, 85, 247, 0.15);
+  color: #a855f7;
+}
+
+.status-ready {
+  background: rgba(6, 193, 103, 0.2);
+  /* Green */
+  color: #047857;
+}
+
+.status-picked_up {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.status-en_route {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.status-delivered {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.status-completed {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.status-cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #b91c1c;
+}
+
+/* Glass card (Light Mode) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+}
+
+.glass-card-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(6, 193, 103, 0.2);
+  /* Green border on hover */
+  box-shadow: 0 8px 32px rgba(6, 193, 103, 0.1);
+  transform: translateY(-2px);
 }
