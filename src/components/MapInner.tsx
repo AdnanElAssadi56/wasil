@@ -34,7 +34,7 @@ interface MapInnerProps {
         restaurantId: string;
         deliveryLat: number;
         deliveryLng: number;
-        driverId: number;
+        driverId: string;
     };
     trackingStep?: number; // 1=Incoming, 2=Pickup, 3=AtRest, 4=Dropoff, 5=Done
     elapsedSeconds?: number;
